@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* Breathing neon hover pulse animation */
+@keyframes hover-pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(var(--color-rose-500-rgb, 219, 39, 119), 0.1);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 10px 25px rgba(var(--color-rose-500-rgb, 219, 39, 119), 0.35);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(var(--color-rose-500-rgb, 219, 39, 119), 0.1);
+  }
+}
+
+/* Snappy physical bounce upon successfully adding to cart */
+@keyframes success-snap-bounce {
+  0% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(0.85); /* Compress down on impact */
+  }
+  45% {
+    transform: scale(1.15); /* Pop/expand out dynamically */
+  }
+  65% {
+    transform: scale(0.93); /* Rebound down slightly */
+  }
+  85% {
+    transform: scale(1.04); /* Settle slightly */
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-hover-pulse:hover {
+  animation: hover-pulse 1.4s infinite ease-in-out !important;
+}
+
+.animate-success-bounce {
+  animation: success-snap-bounce 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important;
+}
+
+/* Subtle, smooth hover-zoom effect for background video elements */
+.bg-video-container {
+  overflow: hidden !important;
+  position: relative;
+}
+
+/* Style for video elements playing as backgrounds or in containers */
+.bg-video,
+video.bg-video,
+.bg-video-container video {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: transform;
+}
+
+/* Zoom effect on container hover */
+.bg-video-container:hover .bg-video,
+.bg-video-container:hover video,
+video.bg-video:hover {
+  transform: scale(1.08) !important;
+}
